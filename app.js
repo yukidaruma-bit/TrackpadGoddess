@@ -45,7 +45,7 @@ const I18N = {
     room01Title: 'ウインドウの最小化',
     room01Desc: '3本指で下へスワイプ、ウインドウを最小化',
     room02Title: 'アプリの切り替え',
-    room02Desc: '3本指で左右ヘスワイプ、でアプリの切り替え。',
+    room02Desc: '3本指で左右へスワイプしてアプリの切り替え。',
     room03Title: 'ウインドウを閉じる',
     room03Desc: 'ウィンドウ上部を3本指で押し込む。瞬時に閉じます。',
     room04Title: 'ブラウジング強化',
@@ -92,9 +92,11 @@ function setLanguage(lang) {
 
 function initI18n() {
   const btn = document.getElementById('langSwitchBtn');
-  let saved = 'ja';
+  const browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  const defaultLang = browserLang.toLowerCase().startsWith('ja') ? 'ja' : 'en';
+  let saved = defaultLang;
   try {
-    saved = localStorage.getItem('flick_lang') || 'ja';
+    saved = localStorage.getItem('flick_lang') || defaultLang;
   } catch (e) {}
 
   setLanguage(saved);
