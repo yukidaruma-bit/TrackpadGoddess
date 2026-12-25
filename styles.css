@@ -12,9 +12,9 @@
   --line-subtle: rgba(0, 0, 0, 0.06);
   --line-highlight: rgba(0, 0, 0, 0.12);
   
-  --text-primary: #4a4a52;
-  --text-secondary: #62626c;
-  --text-tertiary: #80808c;
+  --text-primary: #383840;
+  --text-secondary: #4c4c56;
+  --text-tertiary: #6a6a76;
   
   --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Helvetica Neue", sans-serif;
