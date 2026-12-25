@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>トラックパッド操作を楽に。</title>
+  
+  <meta name="description" content="直感的なジェスチャーによるトラックパッド操作。Macの操作を軽やかにするユーティリティ。">
+  <meta property="og:title" content="トラックパッド操作を楽に。">
+  <meta property="og:description" content="直感的なジェスチャーによるトラックパッド操作。Macの操作を軽やかにするユーティリティ。">
+  <meta property="og:image" content="./assets/app_icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" type="image/png" href="./assets/app_icon.png">
+  <link rel="stylesheet" href="./styles.css?v=5.02i">
+</head>
+<body>
+
+  <!-- ナビゲーション（白の空間に溶け込む極細ライン） -->
+  <header class="nav-bar">
+    <div class="nav-container">
+      <a href="#" class="nav-brand">
+        <img src="./assets/app_icon.png" alt="" class="brand-icon">
+        <span class="brand-name">Trackpad goddess</span>
+      </a>
+      <div class="nav-action">
+        <button class="lang-switch-btn" id="langSwitchBtn" aria-label="Change Language">
+          <svg class="lang-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span class="lang-label" id="langLabel" data-i18n="langLabel">English</span>
+        </button>
+        <a href="./TrackpadGoddess.pkg" class="nav-download" download id="navDownload" data-i18n="navDownload">ダウンロード</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="gallery-wrapper">
+    <!-- Statement: 序章 -->
+    <section class="room-statement">
+      <div class="statement-inner">
+        <h1 class="headline" data-i18n="headline">トラックパッド操作を<br>楽に。</h1>
+        <p class="lead-phrase" data-i18n="leadPhrase">直感的なジェスチャーによるトラックパッド操作アプリです</p>
+      </div>
+    </section>
+
+    <!-- The Exhibition Series: 縦スクロールで体感する4つの機能 -->
+    <div class="exhibition-series" id="exhibitionSeries">
+
+      <!-- Room 01: 最小化 -->
+      <section class="room-exhibition-item" id="roomMinimize">
+        <div class="exhibition-card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="room01Title">ウインドウの最小化</h2>
+          </div>
+
+          <div class="card-stage-row">
+            <!-- 画面スクリーン -->
+            <div class="screen-stage">
+              <!-- macOS メニューバー -->
+              <div class="mac-menubar">
+                <div class="menubar-left">
+                  <span class="apple-logo"></span>
+                  <span class="menu-app-name">Finder</span>
+                  <span class="menu-item">File</span>
+                  <span class="menu-item">Edit</span>
+                  <span class="menu-item">View</span>
+                  <span class="menu-item">Window</span>
+                </div>
+                <div class="menubar-right">
+                  <span class="menu-time">9:41</span>
+                </div>
+              </div>
+
+              <!-- ウィンドウ上のマウスカーソル（画面全体を自然に動く） -->
+              <div class="screen-cursor min-screen-cursor" id="minCursor">
+                <svg class="cursor-svg" viewBox="0 0 24 24" width="16" height="16">
+                  <path d="M4 2 L18 10 L10 12 L7 19 Z" fill="#111114" stroke="#ffffff" stroke-width="1.5"/>
+                </svg>
+              </div>
+
+              <div class="stage-window stage-window-main" id="minWindow">
+                <div class="stage-titlebar">
+                  <div class="stage-lights">
+                    <span class="light-dot light-close"></span>
+                    <span class="light-dot light-min"></span>
+                    <span class="light-dot light-max"></span>
+                  </div>
+                  <span class="stage-window-name">Work Note</span>
+                </div>
+                <div class="stage-body">
+                  <div class="skeleton-content">
+                    <div class="sk-line sk-line-title"></div>
+                    <div class="sk-line sk-line-full"></div>
+                    <div class="sk-line sk-line-medium"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- トラックパッド -->
+            <div class="trackpad-stage">
+              <div class="trackpad-device">
+                <div class="trackpad-surface" id="trackpadMinimize">
+                  <div class="finger finger-pointer" id="minTrackFinger"></div>
+                  <div class="finger" id="minF1"></div>
+                  <div class="finger" id="minF2"></div>
+                  <div class="finger" id="minF3"></div>
+                </div>
+                <div class="trackpad-foot">Trackpad</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="card-desc" data-i18n="room01Desc">3本指で下へスワイプ、ウインドウを最小化</p>
+        </div>
+      </section>
+
+      <!-- Room 02: アプリ切替 -->
+      <section class="room-exhibition-item" id="roomSwitcher">
+        <div class="exhibition-card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="room02Title">アプリの切り替え</h2>
+          </div>
+
+          <div class="card-stage-row">
+            <!-- 画面スクリーン -->
+            <div class="screen-stage">
+              <!-- macOS メニューバー -->
+              <div class="mac-menubar">
+                <div class="menubar-left">
+                  <span class="apple-logo"></span>
+                  <span class="menu-app-name">Notes</span>
+                  <span class="menu-item">File</span>
+                  <span class="menu-item">Edit</span>
+                  <span class="menu-item">View</span>
+                  <span class="menu-item">Window</span>
+                </div>
+                <div class="menubar-right">
+                  <span class="menu-time">9:41</span>
+                </div>
+              </div>
+
+              <!-- 画面中央のマウスカーソル -->
+              <div class="screen-cursor switcher-cursor">
+                <svg class="cursor-svg" viewBox="0 0 24 24" width="16" height="16">
+                  <path d="M4 2 L18 10 L10 12 L7 19 Z" fill="#111114" stroke="#ffffff" stroke-width="1.5"/>
+                </svg>
+              </div>
+
+              <div class="stage-hud" id="stageHud">
+                <!-- 0: Finder -->
+                <div class="hud-item" data-idx="0">
+                  <svg viewBox="0 0 44 44" width="44" height="44" class="app-icon-svg">
+                    <defs>
+                      <linearGradient id="finderBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1ea6ff"/>
+                        <stop offset="100%" stop-color="#0062e0"/>
+                      </linearGradient>
+                      <linearGradient id="finderFace" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#7ad7ff"/>
+                        <stop offset="50%" stop-color="#7ad7ff"/>
+                        <stop offset="50%" stop-color="#2484ff"/>
+                        <stop offset="100%" stop-color="#2484ff"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="44" height="44" rx="10" fill="url(#finderBg)"/>
+                    <rect x="7" y="7" width="30" height="30" rx="6" fill="url(#finderFace)" opacity="0.95"/>
+                    <circle cx="15" cy="18" r="2.2" fill="#002d66"/>
+                    <circle cx="29" cy="18" r="2.2" fill="#002d66"/>
+                    <path d="M22 17 L22 25 L19.5 25" stroke="#002d66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M14 27 C16 32, 28 32, 30 27" stroke="#002d66" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                  </svg>
+                  <span class="hud-label">Finder</span>
+                </div>
+                <!-- 1: メール -->
+                <div class="hud-item active" data-idx="1">
+                  <svg viewBox="0 0 44 44" width="44" height="44" class="app-icon-svg">
+                    <defs>
+                      <linearGradient id="mailBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#34a4fc"/>
+                        <stop offset="100%" stop-color="#0a6be6"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="44" height="44" rx="10" fill="url(#mailBg)"/>
+                    <rect x="8" y="13" width="28" height="19" rx="3.5" fill="#ffffff"/>
+                    <path d="M8 15 L22 24 L36 15" stroke="#0a6be6" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+                    <path d="M8 30 L17.5 22.5" stroke="#bed7fa" stroke-width="1.3" stroke-linecap="round"/>
+                    <path d="M36 30 L26.5 22.5" stroke="#bed7fa" stroke-width="1.3" stroke-linecap="round"/>
+                  </svg>
+                  <span class="hud-label">Mail</span>
+                </div>
+                <!-- 2: メッセージ -->
+                <div class="hud-item" data-idx="2">
+                  <svg viewBox="0 0 44 44" width="44" height="44" class="app-icon-svg">
+                    <defs>
+                      <linearGradient id="msgBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#55db65"/>
+                        <stop offset="100%" stop-color="#24b638"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="44" height="44" rx="10" fill="url(#msgBg)"/>
+                    <path d="M22 11 C14.8 11 9 16 9 22.2 C9 25.8 10.8 28.9 13.8 30.9 C13.3 32.8 12.2 34.3 12 34.5 C11.8 34.8 12 35.1 12.4 35 C14.8 34.5 17.5 33.2 19 32.2 C20 32.4 21 32.5 22 32.5 C29.2 32.5 35 27.5 35 22.2 C35 16 29.2 11 22 11 Z" fill="#ffffff"/>
+                  </svg>
+                  <span class="hud-label">Messages</span>
+                </div>
+                <!-- 3: 設定 -->
+                <div class="hud-item" data-idx="3">
+                  <svg viewBox="0 0 44 44" width="44" height="44" class="app-icon-svg">
+                    <defs>
+                      <linearGradient id="settingsBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#9ca4ac"/>
+                        <stop offset="50%" stop-color="#767e87"/>
+                        <stop offset="100%" stop-color="#555a61"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="44" height="44" rx="10" fill="url(#settingsBg)"/>
+                    <g transform="translate(22, 22)" fill="#e6ebf0">
+                      <circle r="5.5" fill="#555a61"/>
+                      <circle r="9" fill="none" stroke="#e6ebf0" stroke-width="3"/>
+                      <path d="M-2.2 -13.5 L2.2 -13.5 L2.8 -10 L-2.8 -10 Z"/>
+                      <path d="M-2.2 -13.5 L2.2 -13.5 L2.8 -10 L-2.8 -10 Z" transform="rotate(45)"/>
+                      <path d="M-2.2 -13.5 L2.2 -13.5 L2.8 -10 L-2.8 -10 Z" transform="rotate(90)"/>
+                      <path d="M-2.2 -13.5 L2.2 -13.5 L2.8 -10 L-2.8 -10 Z" transform="rotate(135)"/>
+                      <path d="M-2.2 -13.5 L2.2 -13.5 L2.8 -10 L-2.8 -10 Z" transform="rotate(180)"/>
+                      <path d="M-2.2 -13.5 L2.2 -13.5 L2.8 -10 L-2.8 -10 Z" transform="rotate(225)"/>
+                      <path d="M-2.2 -13.5 L2.2 -13.5 L2.8 -10 L-2.8 -10 Z" transform="rotate(270)"/>
+                      <path d="M-2.2 -13.5 L2.2 -13.5 L2.8 -10 L-2.8 -10 Z" transform="rotate(315)"/>
+                    </g>
+                  </svg>
+                  <span class="hud-label">Settings</span>
+                </div>
+                <!-- 4: サファリ -->
+                <div class="hud-item" data-idx="4">
+                  <svg viewBox="0 0 44 44" width="44" height="44" class="app-icon-svg">
+                    <defs>
+                      <linearGradient id="safariBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="100%" stop-color="#e8ecf0"/>
+                      </linearGradient>
+                      <linearGradient id="safariDial" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#23a9ff"/>
+                        <stop offset="100%" stop-color="#0a59e6"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="44" height="44" rx="10" fill="url(#safariBg)"/>
+                    <circle cx="22" cy="22" r="16.5" fill="url(#safariDial)"/>
+                    <circle cx="22" cy="22" r="13.5" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-dasharray="2 3"/>
+                    <g transform="translate(22, 22) rotate(45)">
+                      <polygon points="0,-12 3,0 -3,0" fill="#ff3830"/>
+                      <polygon points="0,12 3,0 -3,0" fill="#ffffff"/>
+                      <circle r="1.4" fill="#ffffff"/>
+                    </g>
+                  </svg>
+                  <span class="hud-label">Safari</span>
+                </div>
+                <!-- 5: メモ -->
+                <div class="hud-item" data-idx="5">
+                  <svg viewBox="0 0 44 44" width="44" height="44" class="app-icon-svg">
+                    <defs>
+                      <linearGradient id="notesBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#fff9e3"/>
+                        <stop offset="100%" stop-color="#faecc0"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="44" height="44" rx="10" fill="url(#notesBg)"/>
+                    <path d="M0 10 C0 4.5 4.5 0 10 0 L34 0 C39.5 0 44 4.5 44 10 L44 12 L0 12 Z" fill="#e59800"/>
+                    <line x1="8" y1="18" x2="36" y2="18" stroke="#decb99" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="8" y1="24" x2="36" y2="24" stroke="#decb99" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="8" y1="30" x2="36" y2="30" stroke="#decb99" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="8" y1="36" x2="26" y2="36" stroke="#decb99" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                  <span class="hud-label">Notes</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- トラックパッド -->
+            <div class="trackpad-stage">
+              <div class="trackpad-device">
+                <div class="trackpad-surface" id="trackpadSwitcher">
+                  <div class="finger" id="swF1"></div>
+                  <div class="finger" id="swF2"></div>
+                  <div class="finger" id="swF3"></div>
+                </div>
+                <div class="trackpad-foot">Trackpad</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="card-desc" data-i18n="room02Desc">3本指で左右ヘスワイプ、でアプリの切り替え。</p>
+        </div>
+      </section>
+
+      <!-- Room 03: 閉じる -->
+      <section class="room-exhibition-item" id="roomClose">
+        <div class="exhibition-card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="room03Title">ウインドウを閉じる</h2>
+          </div>
+
+          <div class="card-stage-row">
+            <!-- 画面スクリーン -->
+            <div class="screen-stage">
+              <!-- macOS メニューバー -->
+              <div class="mac-menubar">
+                <div class="menubar-left">
+                  <span class="apple-logo"></span>
+                  <span class="menu-app-name">Safari</span>
+                  <span class="menu-item">File</span>
+                  <span class="menu-item">Edit</span>
+                  <span class="menu-item">View</span>
+                  <span class="menu-item">Window</span>
+                </div>
+                <div class="menubar-right">
+                  <span class="menu-time">9:41</span>
+                </div>
+              </div>
+
+              <!-- 画面上のマウスカーソル（右下からウィンドウタイトル上部へ移動） -->
+              <div class="screen-cursor close-screen-cursor" id="closeCursor">
+                <svg class="cursor-svg" viewBox="0 0 24 24" width="16" height="16">
+                  <path d="M4 2 L18 10 L10 12 L7 19 Z" fill="#111114" stroke="#ffffff" stroke-width="1.5"/>
+                </svg>
+              </div>
+
+              <div class="stage-window stage-window-closeable" id="closeWindow">
+                <div class="stage-titlebar" id="closeTitlebar">
+                  <div class="stage-lights">
+                    <span class="light-dot light-close active-pulse" id="closeLightDot"></span>
+                    <span class="light-dot light-min"></span>
+                    <span class="light-dot light-max"></span>
+                  </div>
+                  <span class="stage-window-name">Browser — active tab</span>
+                </div>
+                <div class="stage-body">
+                  <div class="skeleton-content">
+                    <div class="sk-line sk-line-title"></div>
+                    <div class="sk-line sk-line-full"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="close-badge" id="closeBadge">Closed</div>
+            </div>
+
+            <!-- トラックパッド -->
+            <div class="trackpad-stage">
+              <div class="trackpad-device">
+                <div class="trackpad-surface" id="trackpadClose">
+                  <div class="finger" id="clF1"></div>
+                  <div class="finger" id="clF2"></div>
+                  <div class="finger" id="clF3"></div>
+                </div>
+                <div class="trackpad-foot">Trackpad</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="card-desc" data-i18n="room03Desc">ウィンドウ上部を3本指で押し込む。瞬時に閉じます。</p>
+        </div>
+      </section>
+
+      <!-- Room 04: タブ切替 -->
+      <section class="room-exhibition-item" id="roomTabs">
+        <div class="exhibition-card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="room04Title">ブラウジング強化</h2>
+          </div>
+
+          <div class="card-stage-row">
+            <!-- 画面スクリーン -->
+            <div class="screen-stage">
+              <!-- macOS メニューバー -->
+              <div class="mac-menubar">
+                <div class="menubar-left">
+                  <span class="apple-logo"></span>
+                  <span class="menu-app-name">Chrome</span>
+                  <span class="menu-item">File</span>
+                  <span class="menu-item">Edit</span>
+                  <span class="menu-item">View</span>
+                  <span class="menu-item">History</span>
+                  <span class="menu-item">Tab</span>
+                  <span class="menu-item">Window</span>
+                </div>
+                <div class="menubar-right">
+                  <span class="menu-time">9:41</span>
+                </div>
+              </div>
+
+              <!-- リアルな Chrome ブラウザウィンドウ -->
+              <div class="stage-browser chrome-window" id="stageBrowser">
+                <!-- Chrome タブストリップ -->
+                <div class="chrome-tabbar">
+                  <div class="stage-lights chrome-lights">
+                    <span class="light-dot light-close"></span>
+                    <span class="light-dot light-min"></span>
+                    <span class="light-dot light-max"></span>
+                  </div>
+                  <div class="chrome-tabs-list">
+                    <!-- タブ 0: Google -->
+                    <div class="chrome-tab browser-tab active" data-tab="0">
+                      <span class="tab-favicon tab-fav-google">G</span>
+                      <span class="tab-name">Google</span>
+                    </div>
+                    <!-- タブ 1: YouTube -->
+                    <div class="chrome-tab browser-tab" data-tab="1">
+                      <span class="tab-favicon tab-fav-yt">▶</span>
+                      <span class="tab-name">YouTube</span>
+                    </div>
+                    <!-- タブ 2: GitHub -->
+                    <div class="chrome-tab browser-tab" data-tab="2">
+                      <span class="tab-favicon tab-fav-gh">⌥</span>
+                      <span class="tab-name">GitHub</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Chrome アドレスバー / ナビゲーションバー -->
+                <div class="chrome-toolbar">
+                  <div class="chrome-nav-btns">
+                    <span class="nav-arrow-btn">‹</span>
+                    <span class="nav-arrow-btn">›</span>
+                    <span class="nav-arrow-btn reload-btn">↻</span>
+                  </div>
+                  <div class="chrome-omnibox">
+                    <svg class="lock-svg" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                    <span class="omnibox-url" id="chromeOmniboxUrl">google.com</span>
+                  </div>
+                </div>
+
+                <!-- Webページビューポート -->
+                <div class="chrome-viewport tab-stage-body">
+                  <!-- Page 0: Google -->
+                  <div class="tab-content active" data-tab="0">
+                    <div class="web-google-page">
+                      <div class="google-logo">
+                        <span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span>
+                      </div>
+                      <div class="google-searchbar">
+                        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#9aa0a6" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16" y2="16"/></svg>
+                        <span class="search-placeholder">Search Google or type a URL</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Page 1: YouTube -->
+                  <div class="tab-content" data-tab="1">
+                    <div class="web-yt-page">
+                      <div class="yt-header">
+                        <span class="yt-badge">▶ YouTube</span>
+                        <div class="yt-search-pill">Search</div>
+                      </div>
+                      <div class="yt-grid">
+                        <div class="yt-card">
+                          <div class="yt-thumb thumb-red"></div>
+                          <div class="yt-title-line"></div>
+                        </div>
+                        <div class="yt-card">
+                          <div class="yt-thumb thumb-dark"></div>
+                          <div class="yt-title-line"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Page 2: GitHub -->
+                  <div class="tab-content" data-tab="2">
+                    <div class="web-gh-page">
+                      <div class="gh-header">
+                        <span class="gh-logo-text">GitHub</span>
+                        <span class="gh-repo-name">yukidaruma / flickminimize</span>
+                      </div>
+                      <div class="gh-repo-card">
+                        <div class="gh-line gh-line-1"></div>
+                        <div class="gh-line gh-line-2"></div>
+                        <div class="gh-tags">
+                          <span class="gh-tag">macOS</span>
+                          <span class="gh-tag">Swift</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- トラックパッド -->
+            <div class="trackpad-stage">
+              <div class="trackpad-device">
+                <div class="trackpad-surface" id="trackpadTabs">
+                  <div class="finger finger-thumb" id="tabThumb"></div>
+                  <div class="finger" id="tabF1"></div>
+                  <div class="finger" id="tabF2"></div>
+                  <div class="finger" id="tabF3"></div>
+                </div>
+                <div class="trackpad-foot">Trackpad</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="card-desc" data-i18n="room04Desc">指を添えてタブの切り替えも。</p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Acquire: 入手 -->
+    <section class="room-acquire">
+      <div class="acquire-card">
+        <h2 class="acquire-title" data-i18n="acquireTitle">あなたのMacに、心地よい操作を。</h2>
+        <a href="./TrackpadGoddess.pkg" class="acquire-btn" download>
+          <span data-i18n="acquireBtn">Trackpad goddess をダウンロード</span>
+        </a>
+        <p class="acquire-meta" data-i18n="acquireMeta">Ver 5.02 • macOS 13.0+ • M1以降のMac</p>
+        <p class="acquire-meta" data-i18n="acquireTested">MacBookのトラックパッドで動作を確認しています。Magic TrackpadとMagic Mouseでは未確認です。</p>
+      </div>
+    </section>
+
+    <!-- Installation: ミニマルな導入手順 -->
+    <section class="room-install">
+      <div class="install-inner">
+        <h3 class="install-heading" data-i18n="installHeading">設定・導入の流れ</h3>
+        <div class="install-list">
+          <div class="install-col">
+            <span class="col-step">1</span>
+            <p data-i18n="installStep1">ダウンロードした <code>TrackpadGoddess.pkg</code> を開きます。</p>
+          </div>
+          <div class="install-col">
+            <span class="col-step">2</span>
+            <p data-i18n="installStep2">案内の画面で「続ける」「インストール」を押し、Macのパスワードを入れます。アプリは自動で「アプリケーション」フォルダに入ります。</p>
+          </div>
+          <div class="install-col">
+            <span class="col-step">3</span>
+            <p data-i18n="installStep3">システム設定の「アクセシビリティ」でアプリを許可して完了です。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer class="gallery-footer">
+    <div class="footer-inner">
+      <span>Trackpad goddess</span>
+      <span>Crafted for macOS</span>
+    </div>
+  </footer>
+
+  <script src="./app.js?v=5.02f"></script>
+</body>
+</html>
