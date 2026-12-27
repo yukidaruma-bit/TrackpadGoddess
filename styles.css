@@ -1328,3 +1328,11 @@ a {
   color: #0066cc;
   text-decoration: none;
 }
+
+/* よくある質問 */
+.room-faq { padding: 0 0 90px; scroll-margin-top: 80px; }
+.faq-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 36px; }
+.faq-q { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); line-height: 1.6; margin-bottom: 8px; }
+.faq-a { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.8; }
+html { scroll-behavior: smooth; }
+@media (max-width: 768px) { .faq-list { grid-template-columns: 1fr; gap: 24px; } }
