@@ -48,6 +48,14 @@ const I18N = {
     faq5A: 'That can be surprising. It happens because of the Mac\'s Look up setting.<br>Open System Settings, then Trackpad, then Point & Click.<br>Change "Look up & data detectors" to another option to fix it.',
     faq6Q: 'Can I change which gesture does what?',
     faq6A: 'Not at the moment.<br>We keep the app simple and easy to remember.<br>We hope you enjoy using it.',
+    faq7Q: 'Gestures trigger by mistake while gaming.',
+    faq7A: 'That can be frustrating at an important moment.<br>Add the game under "Excluded Apps Settings" in the app settings.<br>Gestures pause automatically while you use an excluded app.',
+    faq8Q: 'What if it conflicts with Mac gestures?',
+    faq8A: 'It clashes when your Mac also uses a three-finger left or right swipe.<br>Open System Settings, then Trackpad, then More Gestures.<br>Set Swipe between pages to two fingers, and Swipe between spaces to four.',
+    faq9Q: 'How do I start it automatically with my Mac?',
+    faq9A: 'There is a setting for that in the app.<br>Turn on "Launch Automatically at Login".<br>It will start by itself the next time you start your Mac.',
+    faq10Q: 'Can I share it?',
+    faq10A: 'We\'d be really happy if you did!<br>Please tell your friends, or anyone with the same trouble.<br>It will stay free.',
     hudLabels: ['Finder', 'Mail', 'Messages', 'Settings', 'Safari', 'Notes']
   },
   ja: {
@@ -86,6 +94,14 @@ const I18N = {
     faq5A: 'びっくりしますよね。Mac の「言葉を調べる」設定が働いているためです。<br>「システム設定」→「トラックパッド」→「ポイントとクリック」を開きます。<br>「調べる&amp;データ検出」を、ほかの方法に変えると直りますよ。',
     faq6Q: 'ジェスチャーの操作は変えられますか？',
     faq6A: '今のところ、操作の割り当ては変えられません。<br>覚えやすく、シンプルに使えるアプリにしています。<br>お使いいただけたらうれしいです。',
+    faq7Q: 'ゲーム中にジェスチャーが誤って動きます。',
+    faq7A: '大事な場面で動くと困りますよね。<br>アプリの設定にある「ジェスチャー例外アプリ設定」に、ゲームを登録してください。<br>登録したアプリを使っている間は、ジェスチャーが自動で止まります。',
+    faq8Q: 'Mac の操作と競合するときは？',
+    faq8A: 'Mac の設定で3本指の左右スワイプを使っていると、ぶつかってしまいます。<br>「システム設定」→「トラックパッド」→「その他のジェスチャ」を開きます。<br>「ページ間をスワイプ」は2本指、「操作スペース間をスワイプ」は4本指にしてみてくださいね。',
+    faq9Q: 'Mac を起動したときに、自動で使い始めるには？',
+    faq9A: 'アプリの設定に項目がありますよ。<br>「OSスタート時に自動起動（ログイン項目）」をオンにしてください。<br>次に Mac を起動したときから、自動で使えるようになります。',
+    faq10Q: 'シェアしてもいいですか？',
+    faq10A: 'めっちゃシェアしてくれるとうれしいです！<br>お友だちや、同じことで困っている方に教えてあげてくださいね。<br>これからも無料です。',
     hudLabels: ['Finder', 'メール', 'メッセージ', '設定', 'サファリ', 'メモ']
   }
 };
