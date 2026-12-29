@@ -1336,3 +1336,9 @@ a {
 .faq-a { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.8; }
 html { scroll-behavior: smooth; }
 @media (max-width: 768px) { .faq-list { grid-template-columns: 1fr; gap: 24px; } }
+
+/* 狭い画面では上のボタンを2段にする */
+@media (max-width: 600px) {
+  .nav-container { flex-wrap: wrap; gap: 10px; padding: 14px 16px; }
+  .nav-action { flex-wrap: wrap; }
+}

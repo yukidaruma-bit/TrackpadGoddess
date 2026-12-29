@@ -115,6 +115,10 @@ function setLanguage(lang) {
   if (!dict) return;
   currentLang = lang;
   document.documentElement.lang = lang;
+  const report = document.getElementById('navReport');
+  if (report) report.href = lang === 'ja'
+    ? 'https://docs.google.com/forms/d/e/1FAIpQLSfjSvT-MoJjLY3ZGEuXfvG64FKaGY9os_X-TmvBK-EFHAhxjA/viewform'
+    : 'https://docs.google.com/forms/d/e/1FAIpQLScuCWp4behC310cAhiDFyUWlkw3QwjK-G6fVxT27IW7WJD1Wg/viewform';
   document.title = dict.title;
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
