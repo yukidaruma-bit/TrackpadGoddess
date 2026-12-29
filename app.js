@@ -57,6 +57,8 @@ const I18N = {
     faq9A: 'There is a setting for that in the app.<br>Turn on "Launch Automatically at Login".<br>It will start by itself the next time you start your Mac.',
     faq10Q: 'Can I share it?',
     faq10A: 'We\'d be really happy if you did!<br>Please tell your friends, or anyone with the same trouble.<br>It will stay free.',
+    faq11Q: 'Why is this app free?',
+    faq11A: 'This is my first app.<br>I wanted to share it with everyone for free.',
     hudLabels: ['Finder', 'Mail', 'Messages', 'Settings', 'Safari', 'Notes']
   },
   ja: {
@@ -104,6 +106,8 @@ const I18N = {
     faq9A: 'アプリの設定に項目がありますよ。<br>「OSスタート時に自動起動（ログイン項目）」をオンにしてください。<br>次に Mac を起動したときから、自動で使えるようになります。',
     faq10Q: 'シェアしてもいいですか？',
     faq10A: 'めっちゃシェアしてくれるとうれしいです！<br>お友だちや、同じことで困っている方に教えてあげてくださいね。<br>これからも無料です。',
+    faq11Q: 'どうして無料なのですか？',
+    faq11A: 'はじめて作ったアプリです。<br>たくさんの人に使ってもらいたくて、無料にしました。',
     hudLabels: ['Finder', 'メール', 'メッセージ', '設定', 'サファリ', 'メモ']
   }
 };
