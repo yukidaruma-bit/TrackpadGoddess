@@ -147,15 +147,27 @@
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <a href="./" class="brand">
-      <img src="./assets/wing.png" alt="" class="brand-icon">
-      <span>Trackpad goddess</span>
-    </a>
-    <nav class="site-nav">
-      <button type="button" class="nav-lang" id="langToggle">日本語</button>
-      <a href="./" class="nav-link" id="navHome">Home</a>
-    </nav>
+  <header class="nav-bar">
+    <div class="nav-container">
+      <a href="./" class="nav-brand">
+        <img src="./assets/wing.png" alt="" class="brand-icon">
+        <span class="brand-name">Trackpad goddess</span>
+      </a>
+      <div class="nav-action">
+        <button class="lang-switch-btn" id="langSwitchBtn" aria-label="Change Language">
+          <svg class="lang-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span class="lang-label" id="langLabel" data-i18n="langLabel">日本語</span>
+        </button>
+        <a href="./" class="nav-download" id="navHome">Home</a>
+        <a href="./#faq" class="nav-download">Q&amp;A</a>
+        <a href="./versions.html" class="nav-download" id="navDownload" data-i18n="navDownload">Download</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScuCWp4behC310cAhiDFyUWlkw3QwjK-G6fVxT27IW7WJD1Wg/viewform" class="nav-download" id="navReport" target="_blank" rel="noopener" data-i18n="feedbackBtn">Feedback</a>
+      </div>
+    </div>
   </header>
 
   <main class="versions-main">
@@ -232,6 +244,8 @@
       en: {
         langBtn: "日本語",
         navHome: "Home",
+        report: "Feedback",
+        reportUrl: "https://docs.google.com/forms/d/e/1FAIpQLScuCWp4behC310cAhiDFyUWlkw3QwjK-G6fVxT27IW7WJD1Wg/viewform",
         title: "Downloads",
         subtitle: "macOS 13.0+ • Apple silicon (M1 or later) • Free",
         latestLabel: "Get the latest version here ↓",
@@ -243,6 +257,8 @@
       ja: {
         langBtn: "English",
         navHome: "ホーム",
+        report: "感想",
+        reportUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfjSvT-MoJjLY3ZGEuXfvG64FKaGY9os_X-TmvBK-EFHAhxjA/viewform",
         title: "ダウンロード",
         subtitle: "macOS 13.0+ • Apple シリコン（M1以降）• 無料",
         latestLabel: "迷ったら、こちらの最新版をダウンロード ↓",
@@ -259,10 +275,14 @@
       "v5.03": "5.03の新しいこと\n\n- カーソルを画面の右上の角に動かすと、ウィンドウが全部しまえます。もう一度動かすと戻ります(設定の11番でオンにします)。\n- 最小化のアニメーションを、オン・オフできるようになりました。\n- 新しい版が出ると、メニューバーでお知らせします(起動した時と1日に1回、GitHubを確認します)。\n- チェックボックスを大きくして、アプリ切り替えの段階のスライダーの中央の位置を新しくしました。\n- 裏のアプリを隠すときと、ウィンドウを閉じるときの不具合を直しました。\n\nApple公証済み。macOS 13以降、Appleシリコン。"
     };
     let lang = (navigator.language || "").toLowerCase().startsWith("ja") ? "ja" : "en";
+    try { const saved = localStorage.getItem("flick_lang"); if (saved === "ja" || saved === "en") lang = saved; } catch (e) {}
     function applyLang() {
       const c = copy[lang];
       document.documentElement.lang = lang;
-      document.getElementById("langToggle").textContent = c.langBtn;
+      document.getElementById("langLabel").textContent = c.langBtn;
+      document.getElementById("navDownload").textContent = lang === "ja" ? "ダウンロード" : "Download";
+      document.getElementById("navReport").textContent = c.report;
+      document.getElementById("navReport").href = c.reportUrl;
       document.getElementById("navHome").textContent = c.navHome;
       document.getElementById("pageTitle").textContent = c.title;
       document.getElementById("pageSubtitle").textContent = c.subtitle;
@@ -279,8 +299,9 @@
         p.textContent = (lang === "ja" && notesJa[tag.textContent.trim()]) || p.dataset.en;
       });
     }
-    document.getElementById("langToggle").addEventListener("click", () => {
+    document.getElementById("langSwitchBtn").addEventListener("click", () => {
       lang = lang === "en" ? "ja" : "en";
+      try { localStorage.setItem("flick_lang", lang); } catch (e) {}
       applyLang();
     });
     applyLang();
