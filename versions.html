@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Downloads — Trackpad goddess</title>
+  <link rel="icon" type="image/png" href="./assets/wing.png">
+  <link rel="stylesheet" href="./styles.css?v=5.02r">
+  <style>
+    .versions-main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 112px 24px 80px;
+    }
+    .versions-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .versions-title {
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+    .versions-subtitle {
+      font-size: 15px;
+      color: var(--ink-muted, #6b7280);
+      margin: 0;
+    }
+    .versions-section-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted, #6b7280);
+      margin: 32px 0 12px;
+    }
+    .version-card {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    }
+    .version-card.is-latest {
+      border-color: rgba(0, 0, 0, 0.16);
+      padding: 28px 26px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+    }
+    .version-info {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+    .version-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 0 6px;
+    }
+    .version-tag {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .version-card.is-latest .version-tag {
+      font-size: 24px;
+    }
+    .version-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: #111827;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .version-meta {
+      font-size: 13px;
+      color: var(--ink-muted, #6b7280);
+      margin: 0 0 8px;
+    }
+    .version-notes {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #374151;
+      margin: 0;
+      white-space: pre-line;
+    }
+    .version-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      color: #111827;
+      background: #ffffff;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .version-dl-btn:hover {
+      background: #f9fafb;
+      transform: translateY(-1px);
+    }
+    .version-card.is-latest .version-dl-btn {
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+      padding: 13px 26px;
+    }
+    .version-card.is-latest .version-dl-btn:hover {
+      background: #1f2937;
+    }
+    .versions-back {
+      text-align: center;
+      margin-top: 40px;
+    }
+    .versions-back a {
+      font-size: 14px;
+      color: #4b5563;
+      text-decoration: none;
+    }
+    .versions-back a:hover {
+      color: #111827;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="./" class="brand">
+      <img src="./assets/wing.png" alt="" class="brand-icon">
+      <span>Trackpad goddess</span>
+    </a>
+    <nav class="site-nav">
+      <button type="button" class="nav-lang" id="langToggle">日本語</button>
+      <a href="./" class="nav-link" id="navHome">Home</a>
+    </nav>
+  </header>
+
+  <main class="versions-main">
+    <div class="versions-header">
+      <h1 class="versions-title" id="pageTitle">Downloads</h1>
+      <p class="versions-subtitle" id="pageSubtitle">macOS 13.0+ • Apple silicon (M1 or later) • Free</p>
+    </div>
+
+    <div class="versions-section-label" id="latestLabel">Latest Version</div>
+    <div id="latestContainer">
+      <article class="version-card is-latest">
+        <div class="version-info">
+          <div class="version-heading">
+            <span class="version-tag">v5.05</span>
+            <span class="version-badge" data-latest-badge>Latest</span>
+          </div>
+          <p class="version-meta">2026-12-31 • 4.23 MB • TrackpadGoddess-5.05.pkg</p>
+          <p class="version-notes">New white wing app icon, redesigned settings window, and settings window stays in front when switching apps.</p>
+        </div>
+        <a class="version-dl-btn" href="https://github.com/yukidaruma-bit/TrackpadGoddess/releases/download/v5.05/TrackpadGoddess-5.05.pkg" download data-dl-label>Download</a>
+      </article>
+    </div>
+
+    <div class="versions-section-label" id="olderLabel">Older Versions</div>
+    <div id="olderContainer">
+      <article class="version-card">
+        <div class="version-info">
+          <div class="version-heading"><span class="version-tag">v5.04</span></div>
+          <p class="version-meta">2026-12-30 • 4.70 MB • TrackpadGoddess-5.04.pkg</p>
+          <p class="version-notes">Improved window restoration order from the top-right corner. Apple notarized.</p>
+        </div>
+        <a class="version-dl-btn" href="https://github.com/yukidaruma-bit/TrackpadGoddess/releases/download/v5.04/TrackpadGoddess-5.04.pkg" download data-dl-label>Download</a>
+      </article>
+      <article class="version-card">
+        <div class="version-info">
+          <div class="version-heading"><span class="version-tag">v5.03</span></div>
+          <p class="version-meta">2026-12-29 • 4.69 MB • TrackpadGoddess-5.03.pkg</p>
+          <p class="version-notes">Added top-right hot corner to hide and restore all windows.</p>
+        </div>
+        <a class="version-dl-btn" href="https://github.com/yukidaruma-bit/TrackpadGoddess/releases/download/v5.03/TrackpadGoddess-5.03.pkg" download data-dl-label>Download</a>
+      </article>
+      <article class="version-card">
+        <div class="version-info">
+          <div class="version-heading"><span class="version-tag">v5.02</span></div>
+          <p class="version-meta">2026-12-25 • 4.66 MB • TrackpadGoddess.pkg</p>
+          <p class="version-notes">Initial public release.</p>
+        </div>
+        <a class="version-dl-btn" href="https://github.com/yukidaruma-bit/TrackpadGoddess/releases/download/v5.02/TrackpadGoddess.pkg" download data-dl-label>Download</a>
+      </article>
+    </div>
+
+    <div class="versions-back">
+      <a href="./" id="backLink">← Back to home</a>
+    </div>
+  </main>
+
+  <footer class="gallery-footer">
+    <div class="footer-inner">
+      <span>Trackpad goddess</span>
+      <span>Crafted for macOS</span>
+    </div>
+  </footer>
+
+  <script>
+    const copy = {
+      en: {
+        langBtn: "日本語",
+        navHome: "Home",
+        title: "Downloads",
+        subtitle: "macOS 13.0+ • Apple silicon (M1 or later) • Free",
+        latestLabel: "Latest Version",
+        olderLabel: "Older Versions",
+        latestBadge: "Latest",
+        dlBtn: "Download",
+        back: "← Back to home"
+      },
+      ja: {
+        langBtn: "English",
+        navHome: "ホーム",
+        title: "ダウンロード",
+        subtitle: "macOS 13.0+ • Apple シリコン（M1以降）• 無料",
+        latestLabel: "最新バージョン",
+        olderLabel: "過去のバージョン",
+        latestBadge: "最新",
+        dlBtn: "ダウンロード",
+        back: "← ホームに戻る"
+      }
+    };
+    let lang = (navigator.language || "").toLowerCase().startsWith("ja") ? "ja" : "en";
+    function applyLang() {
+      const c = copy[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("langToggle").textContent = c.langBtn;
+      document.getElementById("navHome").textContent = c.navHome;
+      document.getElementById("pageTitle").textContent = c.title;
+      document.getElementById("pageSubtitle").textContent = c.subtitle;
+      document.getElementById("latestLabel").textContent = c.latestLabel;
+      document.getElementById("olderLabel").textContent = c.olderLabel;
+      document.getElementById("backLink").textContent = c.back;
+      document.querySelectorAll("[data-latest-badge]").forEach(el => { el.textContent = c.latestBadge; });
+      document.querySelectorAll("[data-dl-label]").forEach(el => { el.textContent = c.dlBtn; });
+    }
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "en" ? "ja" : "en";
+      applyLang();
+    });
+    applyLang();
+
+    function pickAsset(assets) {
+      if (!Array.isArray(assets) || !assets.length) return null;
+      return assets.find(a => /^TrackpadGoddess-\d/.test(a.name) && a.name.endsWith(".pkg"))
+          || assets.find(a => a.name.endsWith(".pkg"))
+          || assets[0];
+    }
+    function buildCard(rel, isLatest) {
+      const asset = pickAsset(rel.assets);
+      if (!asset) return "";
+      const date = (rel.published_at || "").slice(0, 10);
+      const mb = (asset.size / 1e6).toFixed(2);
+      const safeNotes = (rel.body || "")
+        .replace(/\r/g, "")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .trim()
+        .slice(0, 260);
+      const badge = isLatest ? `<span class="version-badge" data-latest-badge>${copy[lang].latestBadge}</span>` : "";
+      return `
+        <article class="version-card${isLatest ? " is-latest" : ""}">
+          <div class="version-info">
+            <div class="version-heading">
+              <span class="version-tag">${rel.tag_name}</span>
+              ${badge}
+            </div>
+            <p class="version-meta">${date} • ${mb} MB • ${asset.name}</p>
+            ${safeNotes ? `<p class="version-notes">${safeNotes}</p>` : ""}
+          </div>
+          <a class="version-dl-btn" href="${asset.browser_download_url}" download data-dl-label>${copy[lang].dlBtn}</a>
+        </article>`;
+    }
+    fetch("https://api.github.com/repos/yukidaruma-bit/TrackpadGoddess/releases")
+      .then(r => r.ok ? r.json() : null)
+      .then(list => {
+        if (!Array.isArray(list) || !list.length) return;
+        const latestHtml = buildCard(list[0], true);
+        const olderHtml = list.slice(1).map(r => buildCard(r, false)).join("");
+        if (latestHtml) document.getElementById("latestContainer").innerHTML = latestHtml;
+        if (olderHtml) document.getElementById("olderContainer").innerHTML = olderHtml;
+      })
+      .catch(() => {});
+  </script>
+  <script data-goatcounter="https://trackpadgoddess.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
