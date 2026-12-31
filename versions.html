@@ -304,6 +304,19 @@
         if (olderHtml) document.getElementById("olderContainer").innerHTML = olderHtml;
       })
       .catch(() => {});
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".version-dl-btn");
+      if (!btn || !window.goatcounter || !window.goatcounter.count) return;
+      const card = btn.closest(".version-card");
+      const tagEl = card && card.querySelector(".version-tag");
+      const tag = tagEl ? tagEl.textContent.trim() : "unknown";
+      window.goatcounter.count({
+        path: "download-" + tag,
+        title: "Download " + tag,
+        event: true
+      });
+    });
+
   </script>
   <script data-goatcounter="https://trackpadgoddess.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
