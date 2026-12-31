@@ -135,6 +135,15 @@
       color: #111827;
       text-decoration: underline;
     }
+
+    /* latest version emphasis */
+    #latestLabel { font-size: 20px; color: #111827; text-transform: none; text-align: center; }
+    .version-card.is-latest { border: 3px solid #111827; box-shadow: 0 12px 36px rgba(0,0,0,0.14); }
+    .version-card.is-latest .version-tag { font-size: 30px; }
+    .version-card.is-latest .version-badge { font-size: 14px; padding: 5px 14px; }
+    .version-card.is-latest .version-dl-btn { order: -1; flex: 1 0 100%; font-size: 18px; padding: 17px 26px; }
+    #olderLabel { margin-top: 56px; }
+    #olderContainer .version-card { background: transparent; box-shadow: none; }
   </style>
 </head>
 <body>
@@ -155,7 +164,7 @@
       <p class="versions-subtitle" id="pageSubtitle">macOS 13.0+ • Apple silicon (M1 or later) • Free</p>
     </div>
 
-    <div class="versions-section-label" id="latestLabel">Latest Version</div>
+    <div class="versions-section-label" id="latestLabel">Get the latest version here ↓</div>
     <div id="latestContainer">
       <article class="version-card is-latest">
         <div class="version-info">
@@ -225,7 +234,7 @@
         navHome: "Home",
         title: "Downloads",
         subtitle: "macOS 13.0+ • Apple silicon (M1 or later) • Free",
-        latestLabel: "Latest Version",
+        latestLabel: "Get the latest version here ↓",
         olderLabel: "Older Versions",
         latestBadge: "Latest",
         dlBtn: "Download",
@@ -236,12 +245,18 @@
         navHome: "ホーム",
         title: "ダウンロード",
         subtitle: "macOS 13.0+ • Apple シリコン（M1以降）• 無料",
-        latestLabel: "最新バージョン",
+        latestLabel: "迷ったら、こちらの最新版をダウンロード ↓",
         olderLabel: "過去のバージョン",
         latestBadge: "最新",
         dlBtn: "ダウンロード",
         back: "← ホームに戻る"
       }
+    };
+    const notesJa = {
+      "v5.06": "5.06の新しいこと\n\n- 画面の右上の角で全部しまう・戻す機能が、設定の中で専用のメニューになり、動きも速くなりました。\n- ポインタの速さを6.0まで上げられるようになりました。\n- 設定画面を区切りごとに分けて、見やすくしました。\n- ウェルカムボードの見た目を新しくしました。\n- 直したこと:ウェルカムボードが「ログイン時に自動で起動」をオフにしてしまうことがありました。\n\nApple公証済み。macOS 13以降、Appleシリコン。",
+      "v5.05": "5.05の新しいこと\n\n- アプリのアイコンを白い翼にしました。\n- 設定画面のデザインを作り直しました。\n- アプリを切り替えても、設定画面が手前に残るようになりました。\n- 閉じるボタンの角を丸くしました(Escキーでも閉じられます)。\n\nApple公証済み。macOS 13以降、Appleシリコン。",
+      "v5.04": "5.04の新しいこと\n\n- 右上の角からウィンドウを戻したとき、手前にあったアプリが、より確実に手前に戻るようになりました。\n\nApple公証済み。macOS 13以降、Appleシリコン。",
+      "v5.03": "5.03の新しいこと\n\n- カーソルを画面の右上の角に動かすと、ウィンドウが全部しまえます。もう一度動かすと戻ります(設定の11番でオンにします)。\n- 最小化のアニメーションを、オン・オフできるようになりました。\n- 新しい版が出ると、メニューバーでお知らせします(起動した時と1日に1回、GitHubを確認します)。\n- チェックボックスを大きくして、アプリ切り替えの段階のスライダーの中央の位置を新しくしました。\n- 裏のアプリを隠すときと、ウィンドウを閉じるときの不具合を直しました。\n\nApple公証済み。macOS 13以降、Appleシリコン。"
     };
     let lang = (navigator.language || "").toLowerCase().startsWith("ja") ? "ja" : "en";
     function applyLang() {
@@ -256,6 +271,13 @@
       document.getElementById("backLink").textContent = c.back;
       document.querySelectorAll("[data-latest-badge]").forEach(el => { el.textContent = c.latestBadge; });
       document.querySelectorAll("[data-dl-label]").forEach(el => { el.textContent = c.dlBtn; });
+      document.querySelectorAll(".version-card").forEach(card => {
+        const tag = card.querySelector(".version-tag");
+        const p = card.querySelector(".version-notes");
+        if (!tag || !p) return;
+        if (p.dataset.en === undefined) p.dataset.en = p.textContent;
+        p.textContent = (lang === "ja" && notesJa[tag.textContent.trim()]) || p.dataset.en;
+      });
     }
     document.getElementById("langToggle").addEventListener("click", () => {
       lang = lang === "en" ? "ja" : "en";
@@ -278,8 +300,7 @@
         .replace(/\r/g, "")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .trim()
-        .slice(0, 260);
+        .trim();
       const badge = isLatest ? `<span class="version-badge" data-latest-badge>${copy[lang].latestBadge}</span>` : "";
       return `
         <article class="version-card${isLatest ? " is-latest" : ""}">
@@ -302,6 +323,7 @@
         const olderHtml = list.slice(1).map(r => buildCard(r, false)).join("");
         if (latestHtml) document.getElementById("latestContainer").innerHTML = latestHtml;
         if (olderHtml) document.getElementById("olderContainer").innerHTML = olderHtml;
+        applyLang();
       })
       .catch(() => {});
     document.addEventListener("click", (e) => {
