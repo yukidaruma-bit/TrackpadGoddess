@@ -1103,7 +1103,7 @@ a {
   align-items: center;
   justify-content: center;
   padding: 12px 30px;
-  background: #6e6e74;
+  background: #5e5e64;
   color: #ffffff;
   font-size: 0.9rem;
   font-weight: 500;
@@ -1116,7 +1116,7 @@ a {
 .acquire-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
-  background: #5e5e64;
+  background: #4e4e54;
 }
 
 
